@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Peajes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Cálculo de Peajes</h1>
+            <p>Ingrese los datos de vehículos por tipo y color</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2>Entrada de Datos</h2>
+                
+                <div class="vehicle-type-section">
+                    <h3>Tipo 1 - $2000</h3>
+                    <div class="color-inputs">
+                        <div class="input-group">
+                            <label for="tipo1-negro">Negro:</label>
+                            <input type="number" id="tipo1-negro" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo1-azul">Azul:</label>
+                            <input type="number" id="tipo1-azul" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo1-rojo">Rojo:</label>
+                            <input type="number" id="tipo1-rojo" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo1-blanco">Blanco:</label>
+                            <input type="number" id="tipo1-blanco" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vehicle-type-section">
+                    <h3>Tipo 2 - $3000</h3>
+                    <div class="color-inputs">
+                        <div class="input-group">
+                            <label for="tipo2-negro">Negro:</label>
+                            <input type="number" id="tipo2-negro" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo2-azul">Azul:</label>
+                            <input type="number" id="tipo2-azul" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo2-rojo">Rojo:</label>
+                            <input type="number" id="tipo2-rojo" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo2-blanco">Blanco:</label>
+                            <input type="number" id="tipo2-blanco" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vehicle-type-section">
+                    <h3>Tipo 3 - $5000</h3>
+                    <div class="color-inputs">
+                        <div class="input-group">
+                            <label for="tipo3-negro">Negro:</label>
+                            <input type="number" id="tipo3-negro" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo3-azul">Azul:</label>
+                            <input type="number" id="tipo3-azul" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo3-rojo">Rojo:</label>
+                            <input type="number" id="tipo3-rojo" min="0" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="tipo3-blanco">Blanco:</label>
+                            <input type="number" id="tipo3-blanco" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-section">
+                    <button id="generar-random-btn" class="random-btn">Generar Carros Aleatorios</button>
+                    <button id="calcular-btn" class="calculate-btn">Calcular y Guardar</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>Resultados</h2>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Total por Color</h3>
+                        <table id="color-table">
+                            <thead>
+                                <tr>
+                                    <th>Color</th>
+                                    <th>Cantidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Negro</td><td id="total-negro">0</td></tr>
+                                <tr><td>Azul</td><td id="total-azul">0</td></tr>
+                                <tr><td>Rojo</td><td id="total-rojo">0</td></tr>
+                                <tr><td>Blanco</td><td id="total-blanco">0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Recaudación por Tipo</h3>
+                        <table id="revenue-table">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Vehículos</th>
+                                    <th>Recaudado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Tipo 1</td><td id="count-tipo1">0</td><td id="revenue-tipo1">$0</td></tr>
+                                <tr><td>Tipo 2</td><td id="count-tipo2">0</td><td id="revenue-tipo2">$0</td></tr>
+                                <tr><td>Tipo 3</td><td id="count-tipo3">0</td><td id="revenue-tipo3">$0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Totales Generales</h3>
+                        <div class="total-info">
+                            <div class="total-item">
+                                <span class="label">Total Vehículos:</span>
+                                <span id="total-vehiculos" class="value">0</span>
+                            </div>
+                            <div class="total-item">
+                                <span class="label">Total Recaudado:</span>
+                                <span id="total-recaudado" class="value">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-section">
+                    <p id="status-message">Ingrese los datos y haga clic en "Calcular y Guardar"</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
